@@ -1,17 +1,5 @@
-
-
-
-
-
-
-
 import math
 import matplotlib.pyplot as plt
-
-
-
-
-
 
 def count_naive(a, b, c):
     """Медленный способ: считаем a^y умножением для каждого y."""
@@ -31,7 +19,6 @@ def count_naive(a, b, c):
 
 
 def count_fastpow(a, b, c):
-    """Быстрый способ: используем встроенную функцию pow."""
     a = a % b
     c = c % b
     answer = 0
@@ -44,7 +31,6 @@ def count_fastpow(a, b, c):
 
 
 def count_iter(a, b, c):
-    """Итеративный способ: каждый раз умножаем прошлый остаток на a."""
     a = a % b
     c = c % b
     answer = 0
@@ -56,14 +42,8 @@ def count_iter(a, b, c):
         value = (value * a) % b
 
     return answer
-
-
-
-
-
-
+    
 def make_y(b, k=500):
-    """Создаём список показателей Y(b)."""
     y_list = []
 
     for i in range(k):
@@ -75,7 +55,6 @@ def make_y(b, k=500):
 
 
 def count_sp_naive(a, b, c, k=500):
-    """Разреженный вариант наивного способа."""
     answer = 0
     for y in make_y(b, k):
         value = 1
@@ -87,7 +66,6 @@ def count_sp_naive(a, b, c, k=500):
 
 
 def count_sp_fastpow(a, b, c, k=500):
-    """Разреженный вариант быстрого способа."""
     answer = 0
     for y in make_y(b, k):
         if pow(a, y, b) == c % b:
@@ -96,7 +74,6 @@ def count_sp_fastpow(a, b, c, k=500):
 
 
 def count_sp_iter(a, b, c, k=500):
-    """Разреженный вариант: всё равно просматриваем все y от 0 до b-1."""
     needed_y = set(make_y(b, k))
     answer = 0
     value = 1
@@ -108,13 +85,7 @@ def count_sp_iter(a, b, c, k=500):
 
     return answer
 
-
-
-
-
-
 def get_perturbations(a, b, c):
-    """Шесть вариантов: изменить a, b или c на единицу."""
     result = []
 
     result.append(( (a - 1) % b, b, c, "a-1"))
@@ -133,7 +104,6 @@ def get_perturbations(a, b, c):
 
 
 def sensitivity(a, b, c, a2, b2, c2):
-    """Считаем чувствительность для одного изменённого набора параметров."""
     old_n = count_iter(a, b, c)
     new_n = count_iter(a2, b2, c2)
 
@@ -150,7 +120,6 @@ def sensitivity(a, b, c, a2, b2, c2):
 
 
 def kappa(a, b, c):
-    """Число обусловленности — самая большая чувствительность из шести."""
     biggest = 0
 
     for a2, b2, c2, name in get_perturbations(a, b, c):
@@ -159,11 +128,6 @@ def kappa(a, b, c):
             biggest = s
 
     return biggest
-
-
-
-
-
 
 def test_program():
     tests = [
@@ -174,7 +138,8 @@ def test_program():
         (0, 7, 1)
     ]
 
-    print("\nПРОВЕРКА ТРЁХ АЛГОРИТМОВ")
+    print()
+    print("ПРОВЕРКА ТРЁХ АЛГОРИТМОВ")
     print("a  b  c | naive fastpow iter")
 
     for a, b, c in tests:
@@ -184,13 +149,8 @@ def test_program():
 
         print(a, b, c, "|", n1, n2, n3)
 
-
         assert n1 == n2 == n3
-
-
-
-
-
+        
 clock = plt.time.perf_counter
 
 def measure(method, a, b, c):
@@ -237,7 +197,6 @@ def tables():
     print('Максимум из 10:',chosen[values.index(max(values))],max(values))
 
 def research():
-
     counts={}
     for b in range(2,52):
         for a in range(b):
